@@ -1,0 +1,544 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "BOS Detail JSON format API Schema",
+    "description": "BOS_SUMMARY_JSON_SCHEMA_v06 © 2025 Airlines Reporting Corporation (ARC). All rights reserved.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "LTT": {
+            "title": "Summary BOS report for one agency/PED",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "REPORT_DCI": {
+                    "description": "Data Control Information, a report header",
+                    "$ref": "#/definitions/REPORT_DCI"
+                },
+                "SUMMARY_LIST": {
+                    "description": "A list of transactions in the summary format",
+                    "$ref": "#/definitions/SUMMARY_LIST"
+                }
+            }
+        },
+        "LTA": {
+          "title": "Summary BOS report for multiple agencies",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+              "REPORT_DCI": {
+                  "description": "Data Control Information, a report header",
+                  "$ref": "#/definitions/REPORT_DCI"
+              },
+              "REPEATING_AGENCY_LIST": {
+                  "type": "array",
+                  "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "AGENCY_DCI": {
+                                "description": "Data Control Information, a header for each agency",
+                                "$ref": "#/definitions/AGENCY_DCI"
+                            },
+                            "SUMMARY_LIST": {
+                                "description": "A list of transactions in the summary format",
+                                "$ref": "#/definitions/SUMMARY_LIST"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "REPORT_DCI": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "SMID": {
+              "description": "Standard Message Identifier",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "example": "LTT"
+            },
+            "ANCD": {
+              "description": "Agent Numeric Code (ACN)",
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 8,
+              "example": "01508500"
+            },
+            "RPRD": {
+              "description": "Reporting Period",
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 8,
+              "example": "20241006"
+            },
+            "RQID": {
+              "description": "Request ID",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 14,
+              "example": "24100416061441"
+            },
+            "BACN": {
+              "description": "Beginning Ticketing Airline Code",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "example": "001"
+            },
+            "TDNM": {
+              "description": "Ticket/Document Number",
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 10,
+              "example": "0633639809"
+            },
+            "CDGT": {
+              "description": "Ticket Number Check-Digit",
+              "type": "string",
+              "maxLength": 1,
+              "example": "0"
+            },
+            "TDOI": {
+              "description": "Ticketing Date of Issue",
+              "type": "string",
+              "maxLength": 7,
+              "example": "04OCT24"
+            },
+            "BORK": {
+              "description": "Back Office Remarks",
+              "type": "string",
+              "maxLength": 49,
+              "example": "FULL REFUND WITH DOCTORS LETTER MEDICAL REASON"
+            },
+            "SIID": {
+              "description": "Agent ID",
+              "type": "string",
+              "maxLength": 25,
+              "example": "JOHNDOE"
+            },
+            "FMRQ": {
+              "description": "Format Request",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 51,
+              "example": "IL/PED"
+            },
+            "REVC": {
+              "description": "Revision-Version Code",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "example": "105"
+            }
+          },
+          "required": [
+            "SMID",
+            "ANCD",
+            "RPRD",
+            "RQID",
+            "TDOI",
+            "FMRQ",
+            "REVC"
+          ]
+        },
+        "AGENCY_DCI": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "SMID": {
+              "description": "Standard Message Identifier",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "example": "LTT"
+            },
+            "ANCD": {
+              "description": "Agent Numeric Code (ACN)",
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 8,
+              "example": "01508500"
+            },
+            "RPRD": {
+              "description": "Reporting Period",
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 8,
+              "example": "20241006"
+            },
+            "RQID": {
+              "description": "Request ID",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 14,
+              "example": "24100416061441"
+            },
+            "BACN": {
+              "description": "Beginning Ticketing Airline Code",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "example": "001"
+            },
+            "TDNM": {
+              "description": "Ticket/Document Number",
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 10,
+              "example": "0633639809"
+            },
+            "CDGT": {
+              "description": "Ticket Number Check-Digit",
+              "type": "string",
+              "maxLength": 1,
+              "example": "0"
+            },
+            "TDOI": {
+              "description": "Ticketing Date of Issue",
+              "type": "string",
+              "maxLength": 7,
+              "example": "04OCT24"
+            },
+            "BORK": {
+              "description": "Back Office Remarks",
+              "type": "string",
+              "maxLength": 49,
+              "example": "FULL REFUND WITH DOCTORS LETTER MEDICAL REASON"
+            },
+            "SIID": {
+              "description": "Agent ID",
+              "type": "string",
+              "maxLength": 25,
+              "example": "JOHNDOE"
+            },
+            "FMRQ": {
+              "description": "Format Request",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 51,
+              "example": "IL/PED"
+            },
+            "REVC": {
+              "description": "Revision-Version Code",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "example": "105"
+            }
+          },
+          "required": [
+            "SMID",
+            "ANCD",
+            "RPRD",
+            "RQID",
+            "TDOI",
+            "FMRQ",
+            "REVC"
+          ]
+        },
+        "SUMMARY_LIST": {
+          "type": "array",
+          "items": {
+            "TRANSACTION_SUMMARY": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "VCRR": {
+                  "description": "Validating Carrier",
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 3,
+                  "example": "001"
+                },
+                "TDNM": {
+                  "description": "Ticket/Document Number",
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 10,
+                  "example": "8973100020"
+                },
+                "CDGT": {
+                  "description": "Check Digit",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "0"
+                },
+                "TDOI": {
+                  "description": "Ticketing Date of Issue",
+                  "type": "string",
+                  "minLength": 7,
+                  "maxLength": 7,
+                  "example": "04OCT24"
+                },
+                "BORK": {
+                  "description": "Back Office Remarks",
+                  "type": "string",
+                  "maxLength": 41,
+                  "example": "FARE UNDER COLLECTED"
+                },
+                "CCTJ": {
+                  "description": "Conjunction/Companion Ticket Indicator",
+                  "type": "string",
+                  "maxLength": 3,
+                  "example": "002"
+                },
+                "STER": {
+                  "description": "Error Status",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "E"
+                },
+                "STVO": {
+                  "description": "Void Status",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "V"
+                },
+                "STOP": {
+                  "description": "Out of Period Status",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "O"
+                },
+                "CUIN": {
+                  "description": "Coupon Usage Indicator",
+                  "type": "string",
+                  "maxLength": 4,
+                  "example": "FFFF"
+                },
+                "TTDS": {
+                  "description": "Total Ticket/Document Sell Amount",
+                  "type": "number",
+                  "multipleOf": 0.01,
+                  "maxLength": 13,
+                  "example": "559.67"
+                },
+                "TTAX": {
+                  "description": "Total Tax Amount",
+                  "type": "number",
+                  "multipleOf": 0.01,
+                  "maxLength": 13,
+                  "example": "15.00"
+                },
+                "CAMN": {
+                  "description": "Commission Amount",
+                  "type": "number",
+                  "multipleOf": 0.01,
+                  "maxLength": 13,
+                  "example": "10.00"
+                },
+                "MDIN": {
+                  "description": "Modified Data Indicator",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "C"
+                },
+                "FOPI": {
+                  "description": "Form of Payment Indicator",
+                  "type": "string",
+                  "maxLength": 2,
+                  "example": "CC"
+                },
+                "PRFR": {
+                  "description": "PNR Reference",
+                  "type": "string",
+                  "maxLength": 13,
+                  "example": "RECLOC"
+                },
+                "RCPU": {
+                  "description": "Returned Coupon Usage",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "N"
+                },
+                "XLAM": {
+                  "description": "Cancellation Penalty Amount",
+                  "type": "number",
+                  "multipleOf": 0.01,
+                  "maxLength": 13,
+                  "example": "20.00"
+                },
+                "CXLA": {
+                  "description": "Commission on Penalty Amount",
+                  "type": "number",
+                  "multipleOf": 0.01,
+                  "maxLength": 13,
+                  "example": "25.00"
+                },
+                "PACN": {
+                  "description": "Primary Ticketing Airline Code Number",
+                  "type": "string",
+                  "maxLength": 3,
+                  "example": "001"
+                },
+                "PDNR": {
+                  "description": "Primary Document Number",
+                  "type": "string",
+                  "maxLength": 10,
+                  "example": "8973100020"
+                },
+                "PCDT": {
+                  "description": "Primary Doc Check Digit - Exchanges",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "0"
+                },
+                "PCJI": {
+                  "description": "Primary Conjunction Indicator",
+                  "type": "string",
+                  "maxLength": 3,
+                  "example": "002"
+                },
+                "RDNR": {
+                "description": "Returned Document Number",
+                "maxLength": 10,
+                "example": "8973100020"
+                },
+                "RCJI": {
+                  "description": "Returned Conjunction Indicator",
+                  "type": "string",
+                  "maxLength": 3,
+                  "example": "002"
+                },
+                "TFXP": {
+                  "description": "PTA Service Charge",
+                  "type": "number",
+                  "multipleOf": 0.01,
+                  "maxLength": 13,
+                  "example": "25.00"
+                },
+                "Payments_List": {
+                  "description": "Returned primary doc plus up to 5 conjunctions",
+                  "type": "array",
+                  "uniqueItems": false,
+                  "minItems": 1,
+                  "Payment": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "FOPA": {
+                        "description": "Form of Payment Account Number",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 19,
+                        "example": "AX378282246310005"
+                      },
+                      "FOPB": {
+                        "description": "Form of Payment Amount",
+                        "type": "number",
+                        "multipleOf": 0.01,
+                        "maxLength": 13,
+                        "example": "559.67"
+                      }
+                    }
+                  },
+                  "required": [
+                    "Payment"
+                  ]
+                },
+                "SCDE": {
+                  "description": "Statistical Code",
+                  "type": "string",
+                  "maxLength": 3,
+                  "example": "X/S"
+                },
+                "SYSD": {
+                  "description": "System Entry Date",
+                  "type": "string",
+                  "maxLength": 8,
+                  "example": "20241004"
+                },
+                "MODD": {
+                  "description": "Modified Date",
+                  "type": "string",
+                  "maxLength": 8,
+                  "example": "20241004"
+                },
+                "MODB": {
+                  "description": "Modified By",
+                  "type": "string",
+                  "maxLength": 25,
+                  "example": "JOHNDOE"
+                },
+                "DTVD": {
+                  "description": "Date Voided",
+                  "type": "string",
+                  "maxLength": 8,
+                  "example": "20241004"
+                },
+                "TRNC": {
+                  "description": "Transaction Type code",
+                  "type": "string",
+                  "maxLength": 2,
+                  "example": "ET"
+                },
+                "SYEC": {
+                  "description": "System Entry Code",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "M"
+                },
+                "VOEC": {
+                  "description": "Void Entry Code",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "Y"
+                },
+                "ESEC": {
+                  "description": "SACD Entry Code",
+                  "type": "string",
+                  "maxLength": 1,
+                  "example": "C"
+                },
+                "SACD": {
+                  "description": "Settlement Authorization Code",
+                  "type": "string",
+                  "maxLength": 15,
+                  "example": "C2794MWTW9E8NA"
+                },
+                "SASP": {
+                  "description": "Servicing Airline/System Provider Identifier",
+                  "type": "string",
+                  "maxLength": 4,
+                  "example": "0011"
+                },
+                "TCDE": {
+                  "description": "Tour Code",
+                  "type": "string",
+                  "maxLength": 15,
+                  "example": "C782343A16XAJX"
+                },
+                "NRMT": {
+                  "description": "Net Remit",
+                  "type": "string",
+                  "maxLength": 13,
+                  "example": "-10.00"
+                },
+                "PNME": {
+                  "description": "Passenger Name",
+                  "type": "string",
+                  "maxLength": 49,
+                  "example": "SMITH/JOHN"
+                },
+                "WCDE": {
+                  "description": "Waiver Code",
+                  "type": "string",
+                  "maxLength": 15,
+                  "example": "WV001875765HGHG"
+                }
+              },
+              "required": [
+                "VCRR",
+                "TDNM",
+                "TDOI",
+                "TTDS"
+              ]
+            }
+          }
+        }
+    }
+}
